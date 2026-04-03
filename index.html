@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* START */
+h1 { margin-top: 60px; }
+
+button {
+  padding: 12px 18px;
+  margin: 8px;
+  border-radius: 25px;
+  border: 1px solid #ff4e50;
+  background: white;
+  color: #ff4e50;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* MAIN */
+#mainPage {
+  display: none;
+  height: 100vh;
+  overflow-y: auto;
+  color: white;
+}
+
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.55);
+}
+
+/* CONTENT */
+.content {
+  padding: 20px;
+  opacity: 0;
+  transition: 1.5s;
+}
+
+.show { opacity: 1; }
+
+/* TITLE */
+.title {
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+/* HEART */
+.heart {
+  font-size: 50px;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* COLLAGE */
+.collage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.imgBox {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.imgBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: 1s;
+}
+
+.imgBox.show img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.imgBox span {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  font-size: 12px;
+  background: rgba(0,0,0,0.5);
+  padding: 6px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.6s;
+}
+
+.imgBox.show span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* TIMER */
+#timerText {
+  margin-top: 20px;
+  font-size: 22px;
+}
+
+/* GLASS PAGE */
+#glassPage {
+  display: none;
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100vh;
+  backdrop-filter: blur(12px);
+  background: rgba(0,0,0,0.5);
+  color:white;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:5;
+}
+
+.glassCard {
+  width: 80%;
+  max-width: 400px;
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  text-align: center;
+  animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* FINAL PAGE */
+#finalPage {
+  display:none;
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:black;
+  color:white;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:10;
+}
+
+.bigText {
+  font-size:40px;
+  animation: pulse 1s infinite;
+}
+
+/* EFFECTS */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: pink;
+  top: 0;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+
+.firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: scale(15);
+    opacity: 0;
+  }
+}
+
+.emoji {
+  position: fixed;
+  bottom: -40px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="bg.mp3">
+</audio>
+
+<!-- START -->
+<div id="start">
+  <h1>Hey ❤️</h1>
+  <p>Do you love me?</p>
+
+  <button onclick="yesClick()">Yes</button>
+  <button onclick="maybe()">Maybe</button>
+  <button id="noBtn">No</button>
+
+  <p id="msg"></p>
+</div>
+
+<!-- MAIN -->
+<div id="mainPage">
+  <video autoplay muted loop playsinline id="bgVideo">
+    <source src="bg.mp4">
+  </video>
+
+  <div id="content" class="content">
+    <div class="heart">❤️</div>
+    <h2 class="title">Happy Birthday ❤️</h2>
+
+    <div class="collage">
+      <div class="imgBox"><img src="img1.jpeg"><span>You are my happiness ❤️</span></div>
+      <div class="imgBox"><img src="img2.jpeg"><span>My favorite person 💖</span></div>
+      <div class="imgBox"><img src="img3.jpeg"><span>You make everything better ✨</span></div>
+      <div class="imgBox"><img src="img4.jpeg"><span>So beautiful inside & out 💫</span></div>
+      <div class="imgBox"><img src="img5.jpeg"><span>My peace ❤️</span></div>
+      <div class="imgBox"><img src="img6.jpeg"><span>I’m lucky to have you 💞</span></div>
+    </div>
+
+    <div id="timerText">10</div>
+  </div>
+</div>
+
+<!-- GLASS -->
+<div id="glassPage">
+  <div class="glassCard">
+    <h2>For You ❤️</h2>
+    <p>
+       You are not just beautiful… you are rare.  
+      The way you smile, the way you exist…  
+      it makes everything around you feel lighter.  
+
+      I don’t just like you — I genuinely admire who you are.  
+
+      Happy Birthday ❤️  
+      You deserve everything good in this world.
+    </p>
+  </div>
+  <div id="timer2" style="margin-top:20px; font-size:30px;"></div>
+</div>
+
+<!-- FINAL -->
+<div id="finalPage">
+  <div class="bigText">🎉 HAPPY BIRTHDAY ❤️ 🎉</div>
+  <p>I love you forever ❤️</p>
+</div>
+
+<script>
+let count = 0;
+let musicStarted = false;
+
+const texts = [
+  "That felt nice 🙂",
+  "You’re really cute",
+  "I like you a lot",
+  "You make my days better ❤️",
+  "Now I’m smiling",
+  "Come in 💖"
+];
+
+function startMusic() {
+  if (!musicStarted) {
+    document.getElementById("bgMusic").play().catch(()=>{});
+    musicStarted = true;
+  }
+}
+
+function yesClick() {
+  startMusic();
+  document.getElementById("msg").innerText = texts[count];
+  count++;
+
+  if (count >= texts.length) {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("mainPage").style.display = "block";
+
+    setTimeout(() => {
+      document.getElementById("content").classList.add("show");
+      startEffects();
+      animateImages();
+      startTimer();
+    }, 1000);
+  }
+}
+
+function maybe() {
+  startMusic();
+  document.getElementById("msg").innerText =
+    "I think you know the answer 🙂";
+}
+
+/* NO BUTTON */
+const noBtn = document.getElementById("noBtn");
+
+function moveNo() {
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random()*90 + "%";
+  noBtn.style.top = Math.random()*90 + "%";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+/* IMAGE ANIMATION */
+function animateImages() {
+  let boxes = document.querySelectorAll(".imgBox");
+
+  boxes.forEach((box, i) => {
+    setTimeout(() => {
+      box.classList.add("show");
+    }, i * 700);
+  });
+}
+
+/* EFFECTS */
+function startEffects() {
+  for (let i = 0; i < 40; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(c);
+  }
+
+  setInterval(() => {
+    let f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.top = Math.random() * 50 + "vh";
+    document.body.appendChild(f);
+  }, 800);
+
+  setInterval(() => {
+    let e = document.createElement("div");
+    e.className = "emoji";
+    e.innerText = ["🎂","❤️","✨"][Math.floor(Math.random()*3)];
+    e.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(e);
+  }, 1200);
+}
+
+/* TIMER 1 */
+function startTimer() {
+  let t = 10;
+  let timerText = document.getElementById("timerText");
+
+  let interval = setInterval(() => {
+    timerText.innerText = t;
+    t--;
+
+    if (t < 0) {
+      clearInterval(interval);
+      document.getElementById("glassPage").style.display = "flex";
+      startTimer2();
+    }
+  }, 1000);
+}
+
+/* TIMER 2 */
+function startTimer2() {
+  let t = 10;
+  let timer2 = document.getElementById("timer2");
+
+  let interval = setInterval(() => {
+    timer2.innerText = t;
+    t--;
+
+    if (t < 0) {
+      clearInterval(interval);
+      document.getElementById("glassPage").style.display = "none";
+      document.getElementById("finalPage").style.display = "flex";
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
